@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>彦佑 · 小红书商业部效果广告专家</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#fff5f6; color:#1a1a1a; }
+.nav { background:#fff; border-bottom:1px solid #ffe0e4; position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:54px; box-shadow:0 1px 8px rgba(255,36,66,.07); }
+.nav-logo { display:flex; align-items:center; gap:10px; }
+.nav-logo img { width:32px; height:32px; border-radius:50%; object-fit:cover; }
+.nav-logo span { font-weight:700; font-size:15px; color:#ff2442; }
+.nav-links { display:flex; gap:28px; }
+.nav-links a { font-size:13px; color:#555; text-decoration:none; cursor:pointer; }
+.nav-links a:hover { color:#ff2442; }
+.hero { background:linear-gradient(135deg,#ff2442 0%,#ff6b6b 60%,#ffb3b3 100%); padding:60px 32px 48px; display:flex; align-items:center; gap:40px; max-width:960px; margin:0 auto; }
+.hero-avatar { width:110px; height:110px; border-radius:50%; border:4px solid rgba(255,255,255,.5); object-fit:cover; flex-shrink:0; background:#fff; display:flex; align-items:center; justify-content:center; }
+.hero-text h1 { font-size:28px; color:#fff; font-weight:800; margin-bottom:6px; }
+.hero-text .title { font-size:14px; color:rgba(255,255,255,.85); margin-bottom:14px; }
+.hero-text .desc { font-size:13px; color:rgba(255,255,255,.9); line-height:1.8; }
+.hero-text .desc p { margin:0 0 8px 0; }
+.hero-stats { display:flex; gap:24px; margin-top:18px; }
+.stat { text-align:center; }
+.stat .num { font-size:20px; font-weight:700; color:#fff; }
+.stat .lab { font-size:11px; color:rgba(255,255,255,.75); }
+.section-wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+.section-title { font-size:20px; font-weight:700; color:#1a1a1a; margin:40px 0 20px; display:flex; align-items:center; gap:8px; }
+.section-title::after { content:''; flex:1; height:2px; background:linear-gradient(90deg,#ff2442,transparent); margin-left:10px; }
+.intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.intro-card { background:#fff; border-radius:14px; padding:20px; border:1px solid #ffe0e4; }
+.intro-card h3 { font-size:14px; font-weight:700; color:#ff2442; margin-bottom:10px; }
+.intro-card p { font-size:13px; color:#555; line-height:1.8; }
+.intro-card .tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.tag { background:#fff5f6; border:1px solid #ffc0c8; color:#ff2442; padding:3px 10px; border-radius:12px; font-size:11px; }
+.products { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.prod-card { background:#fff; border-radius:14px; padding:18px; border:1px solid #ffe0e4; }
+.prod-card .icon { font-size:26px; margin-bottom:8px; }
+.prod-card h3 { font-size:14px; font-weight:700; color:#1a1a1a; margin-bottom:6px; }
+.prod-card .badge { display:inline-block; font-size:10px; background:#fff5f6; color:#ff2442; border:1px solid #ffc0c8; border-radius:8px; padding:2px 8px; margin-bottom:8px; }
+.prod-card p { font-size:12px; color:#666; line-height:1.7; }
+.prod-card .link { display:inline-block; margin-top:10px; font-size:12px; color:#ff2442; text-decoration:none; }
+.prod-card .link:hover { text-decoration:underline; }
+.faq-list { display:flex; flex-direction:column; gap:10px; }
+.faq-item { background:#fff; border-radius:12px; padding:16px 20px; border:1px solid #ffe0e4; }
+.faq-item .q { font-size:13px; font-weight:600; color:#1a1a1a; margin-bottom:6px; }
+.faq-item .q::before { content:'Q '; color:#ff2442; }
+.faq-item .a { font-size:13px; color:#555; line-height:1.7; }
+.faq-item .a::before { content:'A '; color:#ff6b6b; font-weight:600; }
+.rw { background:#fff; border-radius:16px; border:1px solid #ffe0e4; overflow:hidden; margin-bottom:20px; }
+.rh { background:linear-gradient(135deg,#ff2442,#ff6b6b); padding:16px 24px; }
+.rh h3 { color:#fff; font-size:16px; font-weight:700; }
+.radar-body { display:flex; height:620px; }
+.rs { width:120px; border-right:1px solid #f5e0e2; overflow-y:auto; padding:6px 0; flex-shrink:0; }
+.si-item { display:block; padding:8px 10px; cursor:pointer; font-size:11px; color:#555; border-left:3px solid transparent; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.si-item:hover,.si-item.active { background:#fff5f6; color:#ff2442; border-left-color:#ff2442; font-weight:600; }
+.rm { flex:1; overflow-y:auto; padding:16px 20px; }
+.panel { display:none; }
+.panel.active { display:block; }
+.ph { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.ptitle { font-size:17px; font-weight:700; }
+.pb { color:#fff; font-size:10px; padding:2px 8px; border-radius:16px; font-weight:600; }
+.sg { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.cta-bar { background:linear-gradient(135deg,#ff2442,#ff6b6b); border-radius:16px; padding:28px 32px; display:flex; align-items:center; justify-content:space-between; margin:30px 0 40px; }
+.cta-bar .cta-text h3 { color:#fff; font-size:18px; font-weight:700; margin-bottom:6px; }
+.cta-bar .cta-text p { color:rgba(255,255,255,.85); font-size:13px; }
+.cta-btn { background:#fff; color:#ff2442; font-weight:700; font-size:14px; padding:12px 28px; border-radius:24px; text-decoration:none; white-space:nowrap; }
+footer { background:#fff; border-top:1px solid #ffe0e4; text-align:center; padding:20px; font-size:12px; color:#aaa; }
+.contact-card { background:#fff; border-radius:16px; border:1px solid #ffe0e4; overflow:hidden; margin-bottom:20px; }
+.contact-header { background:linear-gradient(135deg,#ff2442,#ff6b6b); padding:16px 24px; display:flex; align-items:center; gap:12px; }
+.contact-header h3 { color:#fff; font-size:16px; font-weight:700; }
+.contact-body { padding:24px; display:flex; gap:32px; align-items:center; justify-content:center; flex-wrap:wrap; }
+.contact-info { flex:1; max-width:400px; }
+.contact-info .info-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #f5f0f0; font-size:13px; color:#555; }
+.contact-info .info-row:last-child { border-bottom:none; }
+.contact-info .info-row .label { color:#ff2442; font-weight:600; min-width:60px; }
+.qr-wrapper { text-align:center; }
+.qr-wrapper img { width:240px; height:240px; border-radius:12px; border:1px solid #ffe0e4; }
+.qr-wrapper .qr-tip { font-size:12px; color:#aaa; margin-top:8px; }
+@media (max-width:768px) {
+  .hero { flex-direction:column; text-align:center; padding:40px 20px 36px; }
+  .hero-stats { justify-content:center; }
+  .intro-grid { grid-template-columns:1fr; }
+  .products { grid-template-columns:1fr 1fr; }
+  .nav-links { gap:16px; }
+  .nav { padding:0 16px; }
+  .cta-bar { flex-direction:column; text-align:center; gap:16px; }
+  .contact-body { flex-direction:column; }
+  .radar-body { height:auto; flex-direction:column; }
+  .rs { width:100%; border-right:none; border-bottom:1px solid #f5e0e2; display:flex; overflow-x:auto; padding:0; }
+  .si-item { white-space:nowrap; border-left:none; border-bottom:3px solid transparent; flex-shrink:0; }
+  .si-item.active { border-bottom-color:#ff2442; border-left-color:transparent; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ff2442'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='50' fill='white' font-weight='bold'%3E红%3C/text%3E%3C/svg%3E" alt="小红书">
+    <span>彦佑 · 小红书商业部</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">关于我</a>
+    <a onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">产品介绍</a>
+    <a onclick="document.getElementById('radar').scrollIntoView({behavior:'smooth'})">投放成本</a>
+    <a onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">常见问题</a>
+    <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">联系我</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="background:linear-gradient(135deg,#ff2442 0%,#ff6b6b 60%,#ffb3b3 100%);">
+<div class="hero">
+  <div class="hero-avatar">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff2442'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='48' fill='white' font-weight='bold' font-family='sans-serif'%3E红%3C/text%3E%3C/svg%3E" alt="小红书" style="width:110px;height:110px;border-radius:50%;">
+  </div>
+  <div class="hero-text">
+    <h1>彦佑</h1>
+    <div class="title">小红书商业部效果广告专家 · 在职4年半+</div>
+    <div class="desc">
+      <p>小红书商业部资深员工，专注效果广告与客开方向</p>
+      <p>服务行业：美护、服配、食饮、3C、日百、母婴、线下零售、文娱、通信</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">4.5年+</div><div class="lab">小红书在职</div></div>
+      <div class="stat"><div class="num">效果广告</div><div class="lab">专注方向</div></div>
+      <div class="stat"><div class="num">客开</div><div class="lab">核心领域</div></div>
+      <div class="stat"><div class="num">免费</div><div class="lab">顾问服务</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section-wrap">
+  <div class="section-title">👤 关于我</div>
+  <div class="intro-grid">
+    <div class="intro-card">
+      <h3>🧑💼 我是谁</h3>
+      <p>小红书商业部效果广告专家，在小红书已工作4年半，主要负责商家效果广告投放、客开方向商业化服务。</p>
+      <p style="margin-top:8px;">我的服务完全<strong>免费</strong>——我是正规军，帮客户投流是我的义务，充值都是客户在自己后台操作，资金安全。</p>
+    </div>
+    <div class="intro-card">
+      <h3>🎯 我能帮你做什么</h3>
+      <p> 企业蓝V认证开通指导<br>② 聚光广告投放策略建议<br>③ 聚光/千帆推广使用指南<br>④ 内容运营方向建议<br>⑤ 平台政策解读 & 违规申诉<br>⑥ 免费对接官方运营团队资源</p>
+    </div>
+    <div class="intro-card">
+      <h3>🏭 服务行业</h3>
+      <div class="tag-row">
+        <span class="tag">美护</span><span class="tag">服配</span><span class="tag">食饮</span>
+        <span class="tag">3C电器</span><span class="tag">日百</span><span class="tag">母婴</span>
+        <span class="tag">线下零售</span><span class="tag">文娱</span><span class="tag">通信</span>
+      </div>
+      <p style="margin-top:10px;font-size:12px;color:#888;">以消费品行业为主，电商+线下商家均可对接，其他行业可联系我帮你匹配对应行业同学</p>
+    </div>
+    <div class="intro-card">
+      <h3> 小红书平台数据</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <div style="text-align:center;background:#fff;border-radius:10px;padding:10px 6px;border:1px solid #ffc0c8">
+          <div style="font-size:22px;font-weight:800;color:#ff2442">3.5亿+</div>
+          <div style="font-size:11px;color:#555;margin-top:2px">月活用户 MAU</div>
+        </div>
+        <div style="text-align:center;background:#fff;border-radius:10px;padding:10px 6px;border:1px solid #ffc0c8">
+          <div style="font-size:22px;font-weight:800;color:#ff2442">700万+</div>
+          <div style="font-size:11px;color:#555;margin-top:2px">日均新增笔记</div>
+        </div>
+        <div style="text-align:center;background:#fff;border-radius:10px;padding:10px 6px;border:1px solid #ffc0c8">
+          <div style="font-size:22px;font-weight:800;color:#ff2442">3000+</div>
+          <div style="font-size:11px;color:#555;margin-top:2px">兴趣圈层</div>
+        </div>
+        <div style="text-align:center;background:#fff;border-radius:10px;padding:10px 6px;border:1px solid #ffc0c8">
+          <div style="font-size:22px;font-weight:800;color:#ff2442">1.7亿</div>
+          <div style="font-size:11px;color:#555;margin-top:2px">月寻求购买建议用户</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:5px;flex-wrap:wrap">
+        <span style="background:#fff5f6;color:#ff2442;border-radius:10px;padding:2px 8px;font-size:11px">00后占35%</span>
+        <span style="background:#fff5f6;color:#ff2442;border-radius:10px;padding:2px 8px;font-size:11px">95后占50%</span>
+        <span style="background:#fff5f6;color:#ff2442;border-radius:10px;padding:2px 8px;font-size:11px">日均使用1.2h</span>
+        <span style="background:#fff5f6;color:#ff2442;border-radius:10px;padding:2px 8px;font-size:11px">二线以上城市52%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="section-wrap">
+  <div class="section-title"> 小红书商业产品全览</div>
+  <div class="products">
+    <div class="prod-card">
+      <div class="icon"></div>
+      <h3>企业蓝V / 专业号</h3>
+      <div class="badge">无门槛开通</div>
+      <p>品牌/商家在小红书的官方身份认证，享有私信导流、广告投放、商品橱窗等专属权益。开通后才能使用聚光、蒲公英等商业化产品。</p>
+      <a class="link" href="https://pro.xiaohongshu.com" target="_blank">→ 专业号平台</a>
+    </div>
+    <div class="prod-card">
+      <div class="icon">🌿</div>
+      <h3>薯条 · 内容推广</h3>
+      <div class="badge">无门槛 · 灵活</div>
+      <p>针对单篇笔记的付费推广工具，可快速扩大笔记曝光、提升互动量和粉丝增长，适合博主轻量级起步。</p>
+      <a class="link" href="https://ad.xiaohongshu.com" target="_blank">→ 薯条入口</a>
+    </div>
+    <div class="prod-card">
+      <div class="icon">🌸</div>
+      <h3>蒲公英 · 博主合作</h3>
+      <div class="badge">内容种草</div>
+      <p>官方KOL/KOS合作平台，商家可在此发布合作需求，与博主达成内容合作，实现品牌种草和口碑传播。</p>
+      <a class="link" href="https://pgy.xiaohongshu.com" target="_blank">→ 蒲公英平台</a>
+    </div>
+    <div class="prod-card">
+      <div class="icon">💡</div>
+      <h3>聚光 · 广告投放</h3>
+      <div class="badge">种草 · 客资 · 外链</div>
+      <p>小红书官方广告平台，支持搜索广告、信息流广告。可实现品牌种草、私信获客、跳转小程序、淘宝京东、官网等目标，精准触达目标用户。适合想要站内引流获客的商家。</p>
+      <a class="link" href="https://ad.xiaohongshu.com" target="_blank">→ 聚光平台</a>
+    </div>
+    <div class="prod-card">
+      <div class="icon">🛒</div>
+      <h3>千帆 · 电商推广</h3>
+      <div class="badge">电商一体化</div>
+      <p>小红书电商商家专属推广工具，与店铺深度打通，支持商品推广、直播推流，稳定ROI并放量。适合已开店商家。</p>
+      <a class="link" href="https://chengfeng.xiaohongshu.com" target="_blank">→ 千帆平台</a>
+    </div>
+    <div class="prod-card">
+      <div class="icon">💬</div>
+      <h3>私信获客工具</h3>
+      <div class="badge">合规导流</div>
+      <p>官方唯一合规获客路径，包含私信通、私信服务组件、获客工具（个微名片）。企业号投流月消耗>0即可开通。</p>
+      <a class="link" href="https://pro.xiaohongshu.com" target="_blank">→ 了解详情</a>
+    </div>
+  </div>
+</div>
+
+<!-- INDUSTRY BENCHMARK -->
+<div id="radar" class="section-wrap">
+  <div class="section-title">📊 行业投放成本大盘</div>
+  <div class="rw">
+    <div class="rh" style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <h3 style="color:#fff;font-size:15px;font-weight:700">小红书各行业投放成本参考</h3>
+        <p style="color:rgba(255,255,255,.8);font-size:11px;margin-top:2px">点击左侧行业查看细分品类数据</p>
+      </div>
+      <div style="color:rgba(255,255,255,.7);font-size:11px">真实均值区间</div>
+    </div>
+    <div style="display:flex;min-height:200px">
+      <div style="width:80px;border-right:1px solid #f5e0e2;overflow-y:auto;padding:6px 0;flex-shrink:0">
+        <div class="si-item active" onclick="switchBM(0)" id="bm-si-0">💄 美护</div>
+        <div class="si-item" onclick="switchBM(1)" id="bm-si-1">👗 服配</div>
+        <div class="si-item" onclick="switchBM(2)" id="bm-si-2">🍱 食饮</div>
+        <div class="si-item" onclick="switchBM(3)" id="bm-si-3">🛒 日百</div>
+        <div class="si-item" onclick="switchBM(4)" id="bm-si-4">🏪 生活</div>
+        <div class="si-item" onclick="switchBM(5)" id="bm-si-5">🎵 文娱</div>
+        <div class="si-item" onclick="switchBM(6)" id="bm-si-6">📚 教育</div>
+        <div class="si-item" onclick="switchBM(7)" id="bm-si-7">🍔 餐饮</div>
+        <div class="si-item" onclick="switchBM(8)" id="bm-si-8">💰 金融</div>
+        <div class="si-item" onclick="switchBM(9)" id="bm-si-9">🎮 游戏</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:14px 18px">
+
+        <!-- 0: 美护 -->
+        <div class="panel active" id="bm-panel-0">
+          <div class="ph"><span class="ptitle">💄 美妆个护</span><span class="pb" style="background:#e879f9">细分品类</span><span style="color:#ccc;font-size:11px">6个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#f9f0fe"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #f0e0f8;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #faf0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">香水/香熏</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.09~10.23%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.53~0.76</td><td style="padding:8px 8px;text-align:center;color:#555">47.44~68.45</td><td style="padding:8px 8px;text-align:center;color:#555">10.10~14.58</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.13~5.97%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.66~2.39</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.64~2.37</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.70~6.78</td></tr>
+              <tr style="background:#fdf8ff;border-bottom:1px solid #faf0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">美妆护肤</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.86~9.90%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.67~0.97</td><td style="padding:8px 8px;text-align:center;color:#555">58.51~84.43</td><td style="padding:8px 8px;text-align:center;color:#555">15.74~22.72</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.38~4.88%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.42~2.04</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.41~2.04</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.03~8.69</td></tr>
+              <tr style="border-bottom:1px solid #faf0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">美妆工具</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.90</td><td style="padding:8px 8px;text-align:center;color:#555">55~85</td><td style="padding:8px 8px;text-align:center;color:#555">12~18</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.64~2.36</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.63~2.35</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.09~14.57</td></tr>
+              <tr style="background:#fdf8ff;border-bottom:1px solid #faf0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">个护口服</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.65~0.95</td><td style="padding:8px 8px;text-align:center;color:#555">58~88</td><td style="padding:8px 8px;text-align:center;color:#555">18~28</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.2~4.8%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.48~3.57</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.61~3.76</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.06~14.52</td></tr>
+              <tr style="border-bottom:1px solid #faf0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">个人护理</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.80</td><td style="padding:8px 8px;text-align:center;color:#555">50~75</td><td style="padding:8px 8px;text-align:center;color:#555">10~15</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.0~6.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.06~1.53</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.06~1.53</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.41~12.14</td></tr>
+              <tr style="background:#fdf8ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">美妆个护-其他</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.90</td><td style="padding:8px 8px;text-align:center;color:#555">55~85</td><td style="padding:8px 8px;text-align:center;color:#555">14~20</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">0.21~0.31</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">0.54~0.78</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">19.54~28.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1: 服配 -->
+        <div class="panel" id="bm-panel-1">
+          <div class="ph"><span class="ptitle">👗 服装配饰</span><span class="pb" style="background:#f97316">细分品类</span><span style="color:#ccc;font-size:11px">7个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#fff7ed"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ffe4c4;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">服装鞋帽</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.33~11.65%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.50~0.70</td><td style="padding:8px 8px;text-align:center;color:#555">47.40~66.25</td><td style="padding:8px 8px;text-align:center;color:#555">7.69~10.75</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.73~8.00%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">33.21~46.42</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.38~8.91</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.32~8.83</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.25~3.14</td></tr>
+              <tr style="background:#fffbf5;border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">珠宝饰品</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.85~1.20</td><td style="padding:8px 8px;text-align:center;color:#555">75~110</td><td style="padding:8px 8px;text-align:center;color:#555">18~28</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.5~7.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">49.25~68.84</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">19.57~27.35</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">19.51~27.27</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.48~6.27</td></tr>
+              <tr style="border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">箱包配饰</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.80~1.15</td><td style="padding:8px 8px;text-align:center;color:#555">70~105</td><td style="padding:8px 8px;text-align:center;color:#555">15~25</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.0~7.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">42.10~58.84</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.75~6.64</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.73~6.61</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.21~4.48</td></tr>
+              <tr style="background:#fffbf5;border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">运动户外</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~12.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.75~1.10</td><td style="padding:8px 8px;text-align:center;color:#555">65~100</td><td style="padding:8px 8px;text-align:center;color:#555">13~20</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.5~8.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">28.56~39.92</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.38~7.52</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.41~7.56</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.40~3.35</td></tr>
+              <tr style="border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">钟表眼镜</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.90~1.30</td><td style="padding:8px 8px;text-align:center;color:#555">80~120</td><td style="padding:8px 8px;text-align:center;color:#555">20~32</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.0~6.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">58.50~81.77</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.69~3.76</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.71~7.98</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.8~3.5</td></tr>
+              <tr style="background:#fffbf5;border-bottom:1px solid #fff3e0"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">二手奢侈品</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~9.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.20~1.80</td><td style="padding:8px 8px;text-align:center;color:#555">95~140</td><td style="padding:8px 8px;text-align:center;color:#555">28~45</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">58.00~81.06</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">21.36~29.86</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">21.28~29.74</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.65~10.70</td></tr>
+              <tr style="background:#fffbf5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">服配-其他</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.80~1.15</td><td style="padding:8px 8px;text-align:center;color:#555">70~105</td><td style="padding:8px 8px;text-align:center;color:#555">15~25</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.0~7.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">29.36~41.04</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.72~14.98</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.3~2.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2: 食饮 -->
+        <div class="panel" id="bm-panel-2">
+          <div class="ph"><span class="ptitle">🍱 食品饮料</span><span class="pb" style="background:#f59e0b">细分品类</span><span style="color:#ccc;font-size:11px">11个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#fffbeb"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #fde68a;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fde68a;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">饮料及冲饮</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.42~0.58</td><td style="padding:8px 8px;text-align:center;color:#555">38~55</td><td style="padding:8px 8px;text-align:center;color:#555">8~12</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.5~7.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">34.78~46.51</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.98~2.65</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.00~2.67</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.93~5.26</td></tr>
+              <tr style="background:#fffef5;border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">零食</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.45~0.62</td><td style="padding:8px 8px;text-align:center;color:#555">40~58</td><td style="padding:8px 8px;text-align:center;color:#555">8~13</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.8~7.8%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">12.02~16.07</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.97~2.64</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.97~2.63</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.95~3.94</td></tr>
+              <tr style="border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">酒类</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.75</td><td style="padding:8px 8px;text-align:center;color:#555">48~70</td><td style="padding:8px 8px;text-align:center;color:#555">10~15</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.0~7.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">28.54~38.16</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.14~4.20</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.63~4.85</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.5~3.0</td></tr>
+              <tr style="background:#fffef5;border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">茶叶</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.50~0.70</td><td style="padding:8px 8px;text-align:center;color:#555">44~65</td><td style="padding:8px 8px;text-align:center;color:#555">9~14</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.2~7.2%</td><td style="padding:8px 8px;text-align:center;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.3~2.5</td></tr>
+              <tr style="border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">保健食品</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.85</td><td style="padding:8px 8px;text-align:center;color:#555">52~78</td><td style="padding:8px 8px;text-align:center;color:#555">12~18</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.5~6.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.39~1.86</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.8~3.2</td></tr>
+              <tr style="background:#fffef5;border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">传统滋补</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.62~0.88</td><td style="padding:8px 8px;text-align:center;color:#555">54~80</td><td style="padding:8px 8px;text-align:center;color:#555">13~19</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.3~6.3%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.70~3.61</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.0~3.5</td></tr>
+              <tr style="border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">乳制品</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">9.0~12.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.40~0.58</td><td style="padding:8px 8px;text-align:center;color:#555">36~54</td><td style="padding:8px 8px;text-align:center;color:#555">7~11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.0~8.0%</td><td style="padding:8px 8px;text-align:center;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.0~1.8</td></tr>
+              <tr style="background:#fffef5;border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">生鲜</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.38~0.55</td><td style="padding:8px 8px;text-align:center;color:#555">34~50</td><td style="padding:8px 8px;text-align:center;color:#555">7~11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.2~8.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.11~4.16</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.0~1.8</td></tr>
+              <tr style="border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">代餐</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.78</td><td style="padding:8px 8px;text-align:center;color:#555">48~72</td><td style="padding:8px 8px;text-align:center;color:#555">11~17</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.8~6.8%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.78~2.38</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.5~2.8</td></tr>
+              <tr style="background:#fffef5;border-bottom:1px solid #fef9e7"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">粮油米面</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.36~0.52</td><td style="padding:8px 8px;text-align:center;color:#555">32~48</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.76~2.35</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">0.9~1.6</td></tr>
+              <tr style="background:#fffef5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">跨境膳食</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.58~0.82</td><td style="padding:8px 8px;text-align:center;color:#555">50~75</td><td style="padding:8px 8px;text-align:center;color:#555">12~18</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.6~6.6%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">42.78~57.21</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.39~1.86</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.40~1.87</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">22.60~30.23</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3: 日百 -->
+        <div class="panel" id="bm-panel-3">
+          <div class="ph"><span class="ptitle"> 日用百货</span><span class="pb" style="background:#10b981">细分品类</span><span style="color:#ccc;font-size:11px">4个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#ecfdf5"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #a7f3d0;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #f0fdf4"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">居家日用</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.10~10.31%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.76</td><td style="padding:8px 8px;text-align:center;color:#555">53.50~68.09</td><td style="padding:8px 8px;text-align:center;color:#555">7.41~9.43</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.05~10.24%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">29.62~37.70</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.07~2.63</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.06~2.62</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.65~5.92</td></tr>
+              <tr style="background:#f5fff8;border-bottom:1px solid #f0fdf4"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">宠物用品</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">9.0~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.58~0.82</td><td style="padding:8px 8px;text-align:center;color:#555">50~75</td><td style="padding:8px 8px;text-align:center;color:#555">9~14</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~9.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">27.92~35.53</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.40~1.78</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.57~7.09</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.4~2.6</td></tr>
+              <tr style="border-bottom:1px solid #f0fdf4"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">文化办公</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.78</td><td style="padding:8px 8px;text-align:center;color:#555">48~72</td><td style="padding:8px 8px;text-align:center;color:#555">8~13</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">34.55~43.97</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.95~3.75</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.91~2.42</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.2~2.2</td></tr>
+              <tr style="background:#f5fff8"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">日百-其他</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.80</td><td style="padding:8px 8px;text-align:center;color:#555">52~72</td><td style="padding:8px 8px;text-align:center;color:#555">8~12</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.8~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">8.27~10.53</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.87~3.66</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.2~2.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4: 生活服务 -->
+        <div class="panel" id="bm-panel-4">
+          <div class="ph"><span class="ptitle">🏪 生活服务</span><span class="pb" style="background:#3b82f6">细分品类</span><span style="color:#ccc;font-size:11px">8个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#eff6ff"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bfdbfe;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">线下零售</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.15~10.40%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.52~0.67</td><td style="padding:8px 8px;text-align:center;color:#555">48.94~62.44</td><td style="padding:8px 8px;text-align:center;color:#555">5.87~7.50</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.73~9.87%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">26.73~34.11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.94~10.13</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">2.82~3.59</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f8ff;border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">美甲美睫</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.45~0.65</td><td style="padding:8px 8px;text-align:center;color:#555">40~60</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">10.60~13.52</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">美容美发</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.48~0.70</td><td style="padding:8px 8px;text-align:center;color:#555">42~65</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">57.25~73.04</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.25~4.15</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">6.32~8.07</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f8ff;border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">摄影写真</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.80</td><td style="padding:8px 8px;text-align:center;color:#555">48~72</td><td style="padding:8px 8px;text-align:center;color:#555">7~12</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">50.91~64.95</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.31~5.50</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">3.30~4.21</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">租赁服务</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.50~0.72</td><td style="padding:8px 8px;text-align:center;color:#555">44~66</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.8~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">48.80~62.26</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.35~3.00</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">3.99~5.09</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f8ff;border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">家政服务</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.52~0.75</td><td style="padding:8px 8px;text-align:center;color:#555">46~68</td><td style="padding:8px 8px;text-align:center;color:#555">7~11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.2~9.8%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">57.77~73.71</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">7.62~9.73</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #eff6ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">婚恋服务</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.60~0.90</td><td style="padding:8px 8px;text-align:center;color:#555">52~82</td><td style="padding:8px 8px;text-align:center;color:#555">8~14</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">90.95~116.04</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">2.18~2.78</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f8ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">洗护/便民</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.45~0.65</td><td style="padding:8px 8px;text-align:center;color:#555">40~60</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">2.22~2.83</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5: 文娱 -->
+        <div class="panel" id="bm-panel-5">
+          <div class="ph"><span class="ptitle">🎵 文体娱乐</span><span class="pb" style="background:#8b5cf6">细分品类</span><span style="color:#ccc;font-size:11px">4个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#f5f3ff"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #ddd6fe;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #f5f0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">户外娱乐</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.99~13.65%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.64~0.80</td><td style="padding:8px 8px;text-align:center;color:#555">71.28~88.56</td><td style="padding:8px 8px;text-align:center;color:#555">13.27~16.48</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.79~5.95%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">20.17~25.06</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.24~5.27</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f8f5ff;border-bottom:1px solid #f5f0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">室内娱乐</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.16~12.63%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.64~0.79</td><td style="padding:8px 8px;text-align:center;color:#555">65.33~81.17</td><td style="padding:8px 8px;text-align:center;color:#555">9.83~12.21</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.41~7.96%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">31.56~39.21</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">9.83~12.21</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #f5f0ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">室外娱乐</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">9.78~12.15%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.77~0.95</td><td style="padding:8px 8px;text-align:center;color:#555">75.84~94.23</td><td style="padding:8px 8px;text-align:center;color:#555">8.77~10.89</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.67~10.77%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">32.73~40.66</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.77~10.89</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f8f5ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">展览</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.71~5.85%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">2.68~3.33</td><td style="padding:8px 8px;text-align:center;color:#555">127.55~158.47</td><td style="padding:8px 8px;text-align:center;color:#555">39.16~48.65</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.78~8.42%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">51.81~64.37</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">39.16~48.65</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6: 教育 -->
+        <div class="panel" id="bm-panel-6">
+          <div class="ph"><span class="ptitle">📚 教育培训</span><span class="pb" style="background:#6366f1">细分品类</span><span style="color:#ccc;font-size:11px">5个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本  ⚠️ 教育行业整体CPC较高，私信成本高，但客单价高，ROI空间大</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#eef2ff"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #c7d2fe;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #eef2ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">兴趣培训</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.18~7.24%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.57~2.19</td><td style="padding:8px 8px;text-align:center;color:#555">99.47~139.01</td><td style="padding:8px 8px;text-align:center;color:#555">31.36~43.81</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.93~6.90%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f7ff;border-bottom:1px solid #eef2ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">幼儿/少儿教育</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.5~7.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.80~2.50</td><td style="padding:8px 8px;text-align:center;color:#555">110~155</td><td style="padding:8px 8px;text-align:center;color:#555">38~55</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.2~6.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #eef2ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">职业技能</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.0~7.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.50~2.10</td><td style="padding:8px 8px;text-align:center;color:#555">95~135</td><td style="padding:8px 8px;text-align:center;color:#555">30~42</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.8~6.8%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f7ff;border-bottom:1px solid #eef2ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">语言培训</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.0~7.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.60~2.25</td><td style="padding:8px 8px;text-align:center;color:#555">100~142</td><td style="padding:8px 8px;text-align:center;color:#555">32~46</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.5~6.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5f7ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">考研/考公/考编</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.5~6.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.70~2.40</td><td style="padding:8px 8px;text-align:center;color:#555">105~148</td><td style="padding:8px 8px;text-align:center;color:#555">35~50</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.3~6.2%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 7: 餐饮 -->
+        <div class="panel" id="bm-panel-7">
+          <div class="ph"><span class="ptitle">🍔 餐饮</span><span class="pb" style="background:#ef4444">细分品类</span><span style="color:#ccc;font-size:11px">5个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#fef2f2"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #fecaca;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #fecaca;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #fff5f5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">饮品甜点</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.38~0.55</td><td style="padding:8px 8px;text-align:center;color:#555">34~50</td><td style="padding:8px 8px;text-align:center;color:#555">6~9</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.5~11.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">15.62~22.65</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">2.61~3.79</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.96~2.84</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#fff8f8;border-bottom:1px solid #fff5f5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">餐厅</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.42~0.60</td><td style="padding:8px 8px;text-align:center;color:#555">36~55</td><td style="padding:8px 8px;text-align:center;color:#555">6~10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~11.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">25.56~37.06</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #fff5f5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">餐饮酒类</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.50~0.72</td><td style="padding:8px 8px;text-align:center;color:#555">44~66</td><td style="padding:8px 8px;text-align:center;color:#555">8~13</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">49.66~72.01</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.35~1.96</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.15~6.01</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#fff8f8;border-bottom:1px solid #fff5f5"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">餐饮服务</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.45~0.65</td><td style="padding:8px 8px;text-align:center;color:#555">40~60</td><td style="padding:8px 8px;text-align:center;color:#555">7~11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.5~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">36.33~52.68</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.66~8.21</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">1.84~2.67</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#fff8f8"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">餐饮-其他</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">8.0~10.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.42~0.62</td><td style="padding:8px 8px;text-align:center;color:#555">38~56</td><td style="padding:8px 8px;text-align:center;color:#555">7~11</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.8~10.8%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">84.20~122.10</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">10.66~15.45</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.42~10.76</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8: 金融 -->
+        <div class="panel" id="bm-panel-8">
+          <div class="ph"><span class="ptitle">💰 金融行业</span><span class="pb" style="background:#0ea5e9">细分品类</span><span style="color:#ccc;font-size:11px">6个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#f0f9ff"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #bae6fd;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #bae6fd;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #f0f9ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">银行业</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.20~1.80</td><td style="padding:8px 8px;text-align:center;color:#555">90~135</td><td style="padding:8px 8px;text-align:center;color:#555">25~40</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.8~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5fbff;border-bottom:1px solid #f0f9ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">保险业</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.30~1.90</td><td style="padding:8px 8px;text-align:center;color:#555">95~142</td><td style="padding:8px 8px;text-align:center;color:#555">28~44</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.2%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">125.88~175.61</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #f0f9ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">证券业</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.0~5.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.10~1.65</td><td style="padding:8px 8px;text-align:center;color:#555">85~125</td><td style="padding:8px 8px;text-align:center;color:#555">22~36</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.0~5.8%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5fbff;border-bottom:1px solid #f0f9ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">基金业</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.5~5.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.15~1.72</td><td style="padding:8px 8px;text-align:center;color:#555">88~130</td><td style="padding:8px 8px;text-align:center;color:#555">24~38</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.8~5.6%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">264.25~368.64</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #f0f9ff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">消费金融</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.0~6.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.05~1.55</td><td style="padding:8px 8px;text-align:center;color:#555">82~120</td><td style="padding:8px 8px;text-align:center;color:#555">20~33</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">4.2~6.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f5fbff"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">期货业</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.0~5.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">1.35~2.00</td><td style="padding:8px 8px;text-align:center;color:#555">100~150</td><td style="padding:8px 8px;text-align:center;color:#555">30~48</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">3.3~5.0%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 9: 游戏 -->
+        <div class="panel" id="bm-panel-9">
+          <div class="ph"><span class="ptitle">🎮 游戏</span><span class="pb" style="background:#64748b">细分品类</span><span style="color:#ccc;font-size:11px">4个品类</span></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:10px">CTR=点击率  CPC=点击成本(元)  CPM=千次曝光(元)  CPE=互动成本(元)  ROI=7日下单投产比  7日访客=7日商品访客成本</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:#f8fafc"><th style="padding:8px 10px;text-align:left;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600">品类</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600;white-space:nowrap">CTR</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600">CPC</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600">CPM</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600">CPE</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600">互动率</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600;white-space:nowrap">私信开口</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600;white-space:nowrap">7日下单ROI</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600;white-space:nowrap">直播观看¥</th><th style="padding:8px 8px;text-align:center;color:#888;border-bottom:1px solid #e2e8f0;font-weight:600;white-space:nowrap">7日访客¥</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #f8fafc"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">综合游戏</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.5~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.55~0.80</td><td style="padding:8px 8px;text-align:center;color:#555">48~72</td><td style="padding:8px 8px;text-align:center;color:#555">9~14</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.5~8.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">13.50~16.72</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">6.72~8.32</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f9fafb;border-bottom:1px solid #f8fafc"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">经营养成</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~9.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.50~0.72</td><td style="padding:8px 8px;text-align:center;color:#555">44~66</td><td style="padding:8px 8px;text-align:center;color:#555">8~13</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.0~8.5%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="border-bottom:1px solid #f8fafc"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">策略塔防</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.0~8.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.52~0.75</td><td style="padding:8px 8px;text-align:center;color:#555">46~68</td><td style="padding:8px 8px;text-align:center;color:#555">9~14</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">5.8~8.2%</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+              <tr style="background:#f9fafb"><td style="padding:8px 10px;font-weight:600;white-space:nowrap">电竞</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">7.0~9.5%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">0.48~0.70</td><td style="padding:8px 8px;text-align:center;color:#555">42~64</td><td style="padding:8px 8px;text-align:center;color:#555">8~12</td><td style="padding:8px 8px;text-align:center;color:#555;font-size:11px">6.2~9.0%</td><td style="padding:8px 8px;text-align:center;color:#ff2442;font-weight:600">5.41~6.71</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td><td style="padding:8px 8px;text-align:center;color:#ccc;font-size:11px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+    <div style="padding:8px 18px 12px;border-top:1px solid #fff0f2;font-size:11px;color:#aaa">
+      💡 私信开口成本需开通企业号+私信通  实际成本受账号质量、素材、出价策略影响
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section-wrap">
+  <div class="cta-bar">
+    <div class="cta-text">
+      <h3>🤝 免费对接小红书官方资源</h3>
+      <p>添加我的企业微信，获取一对一投放指导 & 行业数据</p>
+    </div>
+    <a class="cta-btn" href="#contact">立即联系我 →</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="section-wrap">
+  <div class="section-title"> 常见问题</div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="q">你的服务收费吗？</div>
+      <div class="a">完全不收费。我是小红书商业部正式员工，帮助商家开通广告账户、提供投放建议是我的本职工作。所有充值都是客户在官方后台自行操作，资金安全有保障。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">聚光广告起充金额是多少？</div>
+      <div class="a">聚光平台首次起充金额为 10,000 元。充值后资金进入您的广告账户，可用于搜索广告和信息流广告投放。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">开通广告账户需要哪些资质？</div>
+      <div class="a">需要营业执照（企业或个体工商户均可），部分行业还需要相关经营许可证。专业号认证最快几分钟即可完成。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">效果广告和品宣广告有什么区别？</div>
+      <div class="a">效果广告以转化为目标（私信获客、表单收集、商品销售等），按效果优化出价；品宣广告以品牌曝光为目标（品牌搜索、信息流曝光等）。聚光平台同时支持两种投放方式。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">添加微信后多久能开始投放？</div>
+      <div class="a">一般流程：当天完成账号开通和资质审核 → 充值到账 → 运营团队对接 → 制定投放方案 → 上线广告。最快1-2个工作日即可开始投放。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">小红书投放适合哪些行业？</div>
+      <div class="a">小红书以年轻女性用户为主，特别适合美护、服配、食饮、母婴、家居、教育等行业。但近年来3C、金融、游戏等行业在小红书的增长也非常快，任何想在小红书获客的商家都可以尝试。</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section-wrap">
+  <div class="section-title">📱 联系我</div>
+  <div class="contact-card">
+    <div class="contact-header">
+      <h3> 扫码添加我的企业微信</h3>
+    </div>
+    <div class="contact-body">
+      <div class="contact-info">
+        <div class="info-row"><span class="label">姓名</span> 彦佑</div>
+        <div class="info-row"><span class="label">职位</span> 小红书商业部 · 效果广告专家</div>
+        <div class="info-row"><span class="label">电话</span> 13756103765</div>
+        <div class="info-row"><span class="label">邮箱</span> yanyou@xiaohongshu.com</div>
+        <div class="info-row"><span class="label">地址</span> 上海市杨浦区长阳创谷小红书公司</div>
+      </div>
+      <div class="qr-wrapper">
+        <img src="https://qa-cos-1251524319.cos.ap-shanghai.myqcloud.com/yunxiao/lobi/prod/images/005866cdb1f3f143e5f9007679568fdb.jpg" alt="彦佑的企业微信二维码">
+        <div class="qr-tip">扫描二维码，添加我的企业微信</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 彦佑 · 小红书商业部效果广告专家 &nbsp;|&nbsp; 小红书官方顾问服务
+</footer>
+
+<!-- JS -->
+<script>
+function switchBM(idx){
+  document.querySelectorAll('.si-item').forEach(function(el,i){el.classList.toggle('active',i===idx);});
+  for(var i=0;i<10;i++){
+    var p=document.getElementById('bm-panel-'+i);
+    if(p) p.classList.toggle('active',i===idx);
+  }
+}
+</script>
+</body>
+</html>
